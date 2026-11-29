@@ -1,0 +1,73 @@
+{
+  "experiment": "diffusion_reaction_ablation",
+  "date": "2026-10-27",
+  "pde": {
+    "form": "u_t = u_xx - (alpha*u^2 + beta*u) + sin(x)",
+    "domain": {"x": [0, 2], "t": [0, 0.02]},
+    "initial_condition": "u(x,0) = 1 + sum(w_k * sin(nu_k * pi * x)), nu_k in {1,2,4,6}",
+    "boundary": "u(0,t) = u(2,t) = 1 (non-homogeneous Dirichlet)",
+    "parameter_plane": {"train_grid": "{-1,0,1}^2 (9 combos)", "test_far": "4 points, dist >= 0.5"}
+  },
+  "time_domains": {
+    "T_teacher": 0.01,
+    "T_stud": 0.02,
+    "note": "KD/data on [0,T_teacher]; physics collocation and evaluation on [0,T_stud]"
+  },
+  "teacher": {
+    "file": "teacher_poly.py",
+    "architecture": {
+      "feature_layers": [2, 100, 100, 100, 100, 100, 100, 100],
+      "branch_layers": [41, 100, 100, 100, 100, 100, 100, 100],
+      "trunk_layers": [2, 100, 100, 100, 100, 100, 100, 100],
+      "total_params": 186600,
+      "feature_input": "(alpha, beta) in R^2",
+      "hard_constraint_ansatz": "(1-t/tau)*u_init + t/tau + (t/tau)*(x*(2-x)/4)*G, tau=0.01"
+    },
+    "training": {
+      "optimizer": "Adam",
+      "lr": 1e-3,
+      "lr_schedule": "exponential_decay(0.9, every 2000)",
+      "steps": 50000,
+      "batch_size": 20000,
+      "loss": "RMSE (data only)",
+      "data": "900 samples x 18x41 grid on [0,0.01]"
+    }
+  },
+  "student": {
+    "file": "student_poly.py",
+    "architecture": {
+      "branch_layers": [41, 50, 50, 50, 50, 50, 100, 100],
+      "trunk_layers": [2, 50, 50, 50, 50, 50, 50, 100],
+      "total_params": 45500,
+      "feature_net": "frozen teacher feature (60,900 params)",
+      "init": "KMeans(100->50, random_state=42) from teacher branch/trunk"
+    },
+    "losses": {
+      "L_data": {"weight": 10, "form": "RMSE", "domain": "[0, 0.01]"},
+      "L_KD": {"weight": 10, "form": "RMSE", "domain": "[0, 0.01]", "labels": "teacher predictions"},
+      "L_phys": {"weight": 1, "form": "RMSE", "domain": "[0, 0.02]", "collocation_points": 100000}
+    }
+  },
+  "ablation_arms": {
+    "v1": {"init": "random", "feature": "none", "L_data": true, "L_KD": false, "L_phys": false, "lr": "1e-3 (from-scratch)", "steps": 5000},
+    "v2": {"init": "random", "feature": "none", "L_data": true, "L_KD": false, "L_phys": true, "lr": "1e-3", "steps": 5000},
+    "v3": {"init": "cluster", "feature": "frozen-teacher", "L_data": true, "L_KD": false, "L_phys": true, "lr": "1e-4 (cluster-optimal)", "steps": 5000},
+    "v4": {"init": "cluster", "feature": "frozen-teacher", "L_data": true, "L_KD": true, "L_phys": false, "lr": "1e-4", "steps": 5000},
+    "v5": {"init": "cluster", "feature": "frozen-teacher", "L_data": true, "L_KD": true, "L_phys": true, "lr": "1e-4", "steps": 5000},
+    "E1": {"init": "random", "feature": "none", "L_data": false, "L_KD": true, "L_phys": true, "lr": "1e-3", "steps": 5000},
+    "E2": {"init": "cluster", "feature": "frozen-teacher", "L_data": false, "L_KD": true, "L_phys": true, "lr": "1e-4", "steps": 5000}
+  },
+  "evaluation": {
+    "protocol": "last 50 samples per seen param; all 50 for unseen (no-data arms)",
+    "grid": "273x161 native",
+    "sensors": "u[i, 0, ::4] (161->41)",
+    "error_metric": "per-sample relative Frobenius, mean over samples",
+    "bands": {"in": "t <= 0.01", "extrap": "t > 0.01"},
+    "seed": 0,
+    "aggregation": "v1-v5: mean over 9 seen params; E1-E2: mean over 4 unseen params"
+  },
+  "reporting": {
+    "mixed_lr_protocol": "from-scratch arms at lr=1e-3; cluster arms at lr=1e-4",
+    "rationale": "RESULTS_5K_LR4 sec 3: cluster arms improve 58-67% at 1e-4; from-scratch arms need 1e-3"
+  }
+}
