@@ -1,0 +1,16 @@
+{
+  "script": "code/experiments/eval_teacher_extrap.py",
+  "output": "teacher_extrap_params.pkl (dict with 'full_101' and 'sparse_26'; not tracked)",
+  "train_domain": [0, 0.5],
+  "sparse_grid": 26,
+  "NITER": 50000,
+  "batch": 32,
+  "optimizer": {"name": "adam", "lr": 1e-3, "decay_steps": 2000, "decay_rate": 0.9},
+  "network": {
+    "feature": [2, 100, 100, 100, 100, 100, 100, 100],
+    "branch": [101, 100, 100, 100, 100, 100, 100, 100],
+    "trunk": [3, 100, 100, 100, 100, 100, 100, 100],
+    "activation": "tanh",
+    "trunk_input": ["t", "sin(2*pi*x)", "cos(2*pi*x)"]
+  }
+}

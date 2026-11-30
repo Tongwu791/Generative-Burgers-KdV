@@ -1,0 +1,28 @@
+{
+  "equation": "u_t + u*u_x - eps*u_xx + delta*u_xxx = 0, periodic x in [0,1]",
+  "base_dataset": {
+    "generator": "code/data_gen/gen_TS_extrap_data.m (calls code/data_gen/Burgers_KdV.m)",
+    "output": "TS_extrap_data_robust.mat (~402 MB, not tracked; regenerate on server)",
+    "eps_list": [0.01, 0.02, 0.03],
+    "delta_list": [1e-4, 4e-4, 9e-4],
+    "n_train_per_combo": 500,
+    "n_test_per_combo": 100,
+    "train_ic_rows": [1, 500],
+    "test_ic_rows": [1001, 1100],
+    "solver": {"N_grid": 256, "DT": 5e-5, "N_out": 101, "dealiasing": "2/3", "scheme": "Fourier pseudo-spectral IF-RK4"},
+    "variables": {"u_train": [4500, 101, 101], "u_test": [900, 101, 101], "fea_train": [4500, 2], "fea_test": [900, 2]}
+  },
+  "extended_time_refs": {
+    "generator": "code/data_gen/gen_extrap_refs.py",
+    "T_list": [0.5, 1.0, 1.5, 2.0, 3.0],
+    "outputs": ["TS_extrap_T0.5_refs.mat", "TS_extrap_T1_refs.mat", "TS_extrap_T1.5_refs.mat", "TS_extrap_T2_refs.mat", "TS_extrap_T3_refs.mat"],
+    "solver": {"N_grid": 256, "DT": 5e-5, "NSAVE": 101, "dealiasing": "2/3"}
+  },
+  "offgrid_refs": {
+    "generator": "code/data_gen/gen_offgrid_refs.py",
+    "points": [[0.015, 2.5e-4], [0.015, 6.5e-4], [0.025, 2.5e-4], [0.025, 6.5e-4]],
+    "note": "cell centers of the 3x3 parameter grid (maximally distant from grid nodes)",
+    "T_end": 2.0,
+    "outputs": ["TS_offgrid_p1_refs.mat", "TS_offgrid_p2_refs.mat", "TS_offgrid_p3_refs.mat", "TS_offgrid_p4_refs.mat"]
+  }
+}

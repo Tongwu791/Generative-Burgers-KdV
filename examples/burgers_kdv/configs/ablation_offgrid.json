@@ -1,0 +1,20 @@
+{
+  "script": "code/experiments/ablation_variants.py",
+  "description": "Off-grid generalization: no sparse data available at off-grid parameters; full loss = physics + ICS + KD only. T_stud = 2.",
+  "offgrid_points": {
+    "p1": [0.015, 2.5e-4],
+    "p2": [0.015, 6.5e-4],
+    "p3": [0.025, 2.5e-4],
+    "p4": [0.025, 6.5e-4]
+  },
+  "T_teacher": 0.5,
+  "T_stud": 2.0,
+  "weights": {"data_mse": null, "ics_rmse": 100.0, "physics_rmse": 1.0, "kd_rmse": 10.0},
+  "runs": {
+    "E1": {"VAR": 6, "init": "random", "data": false, "physics": true, "kd": true, "NITER": 5000, "WARMUP_KD": 5000},
+    "E2": {"VAR": 5, "init": "cluster", "data": false, "physics": true, "kd": true, "NITER": 5000, "WARMUP_KD": 5000}
+  },
+  "test_domain": [0, 2],
+  "test_ics_per_point": 100,
+  "reported_metrics": ["err_in (t<0.5)", "err_out (t>0.5)", "err_overall"]
+}

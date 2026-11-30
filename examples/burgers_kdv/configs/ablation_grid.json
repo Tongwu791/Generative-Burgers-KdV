@@ -1,0 +1,28 @@
+{
+  "script": "code/experiments/ablation_variants.py",
+  "description": "9 grid parameters x 5 ablation variants; one dedicated student per (variant, parameter). T_stud = 2 (physics covers [0,2]).",
+  "eps_list": [0.01, 0.02, 0.03],
+  "delta_list": [1e-4, 4e-4, 9e-4],
+  "T_teacher": 0.5,
+  "T_stud": 2.0,
+  "weights": {"data_mse": 10.0, "ics_rmse": 100.0, "physics_rmse": 1.0, "kd_rmse": 10.0},
+  "batches": {"data": 32, "kd": 32, "ics": 5000, "residual": 20000, "residual_points_per_ic": 2500},
+  "network": {
+    "student_hidden_width": 50,
+    "output_width": 100,
+    "branch": [101, 50, 50, 50, 50, 50, 50, 100],
+    "trunk": [3, 50, 50, 50, 50, 50, 50, 100],
+    "random_init": "plain MLP (Xavier)",
+    "cluster_init": "KMeans compression (100->50, random_state=42) of teacher branch/trunk, frozen feature net"
+  },
+  "variants": {
+    "v1": {"init": "random", "data": true, "physics": false, "kd": false, "NITER": 10000, "WARMUP_KD": 0},
+    "v2": {"init": "random", "data": true, "physics": true, "kd": false, "NITER": 10000, "WARMUP_KD": 0},
+    "v3": {"init": "cluster", "data": true, "physics": true, "kd": false, "NITER": 10000, "WARMUP_KD": 0},
+    "v4": {"init": "cluster", "data": true, "physics": false, "kd": true, "NITER": 5000, "WARMUP_KD": 5000},
+    "v7": {"init": "cluster", "data": true, "physics": true, "kd": true, "NITER": 5000, "WARMUP_KD": 5000}
+  },
+  "test_domains": [[0, 0.5], [0.5, 1], [0, 1], [0, 1.5], [0, 2]],
+  "test_ics_per_param": 100,
+  "run_naming": "var{VAR}_C{combo}_T2_{10k|5k5k}"
+}

@@ -1,0 +1,13 @@
+{
+  "script": "code/experiments/ablation_variants.py",
+  "description": "Full pipeline (cluster + data + physics + KD) with physics domain swept over [0,1], [0,1.5], [0,2]; 9 parameters each.",
+  "T_teacher": 0.5,
+  "weights": {"data_mse": 10.0, "ics_rmse": 100.0, "physics_rmse": 1.0, "kd_rmse": 10.0},
+  "runs": {
+    "v5": {"phy_domain": [0, 1.0], "T_STUD": 1.0, "NITER": 5000, "WARMUP_KD": 5000},
+    "v6": {"phy_domain": [0, 1.5], "T_STUD": 1.5, "NITER": 5000, "WARMUP_KD": 5000},
+    "v7": {"phy_domain": [0, 2.0], "T_STUD": 2.0, "NITER": 5000, "WARMUP_KD": 5000}
+  },
+  "test_domains": [[0, 0.5], [0.5, 1], [0, 1], [0, 1.5], [0, 2]],
+  "run_naming": "var5_C{combo}_{T1|T15}_5k5k (v7 = var5_C{combo}_T2_5k5k, shared with ablation_grid)"
+}

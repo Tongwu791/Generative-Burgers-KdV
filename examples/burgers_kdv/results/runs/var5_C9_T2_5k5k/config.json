@@ -1,0 +1,1 @@
+{"run_id":"var5_C9_T2_5k5k","script":"ablation_variants.py","env":{"VAR":5,"COMBO":9,"T_STUD":2,"NITER":5000,"WARMUP_KD":5000,"RULE":"_C9_T2_5k5k"}}

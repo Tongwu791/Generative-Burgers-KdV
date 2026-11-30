@@ -1,0 +1,34 @@
+{
+  "figures": {
+    "results/figures/grid9_avg.png": {
+      "script": "code/figures/aggregate_ablation.py",
+      "inputs": ["results/aggregates/ablation_summary_all.json", "results/aggregates/teacher_eval_all.json"],
+      "description": "9-parameter mean relative L2 per ablation variant and test domain"
+    },
+    "results/figures/offgrid_results.png": {
+      "script": "code/figures/aggregate_ablation.py",
+      "inputs": ["results/aggregates/ablation_summary_all.json", "results/aggregates/teacher_eval_all.json"],
+      "description": "per-point off-grid relative L2 for E1/E2 and teacher on [0,2]"
+    },
+    "results/figures/offgrid_err_split.png": {
+      "script": "code/figures/plot_errsplit.py",
+      "inputs": ["results/aggregates/offgrid_errsplit_var5.json", "results/aggregates/offgrid_errsplit_var6.json"],
+      "description": "err_in / err_out / err_overall for E1 (VAR6) and E2 (VAR5)"
+    },
+    "results/figures/physrange_ablation.png": {
+      "script": "code/figures/aggregate_physrange.py",
+      "inputs": ["results/aggregates/physrange_summary.json"],
+      "description": "physics sampling domain [0,1]/[0,1.5]/[0,2] comparison (9-param mean)"
+    },
+    "results/figures/v7_combo9_field.png": {
+      "script": "code/figures/plot_field_diffusion.py",
+      "inputs": ["results/runs (var5_C9_T2_5k5k)", "TS_extrap_T2_refs.mat", "teacher_extrap_params.pkl"],
+      "description": "Diffusion_1-style field/error figure for v7 (combo 9, representative IC)"
+    },
+    "results/figures/E2_offgrid_p4_field.png": {
+      "script": "code/figures/plot_field_diffusion.py",
+      "inputs": ["results/runs (var5_offp4_T2_5k5k)", "TS_offgrid_p4_refs.mat", "teacher_extrap_params.pkl"],
+      "description": "Diffusion_1-style field/error figure for E2 (off-grid p4, representative IC)"
+    }
+  }
+}

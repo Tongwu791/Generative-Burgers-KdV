@@ -1,0 +1,1 @@
+{"run_id":"var5_offp3_T2_5k5k","script":"ablation_variants.py","env":{"VAR":5,"COMBO":1,"T_STUD":2,"NITER":5000,"WARMUP_KD":5000,"RULE":"_offp3_T2_5k5k","EPS_OVR":0.025,"DLT_OVR":2.5e-4,"USE_DATA":0,"EVAL_TS":"2","REF_FILE":"TS_offgrid_p3_refs.mat"}}
